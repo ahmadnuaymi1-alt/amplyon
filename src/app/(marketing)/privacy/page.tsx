@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
 
             <h3 className="fv-heading text-base mb-2 mt-6">Ad Platform Data</h3>
             <p>
-              When you connect advertising accounts (Google Ads, Meta Ads, TikTok Ads), we access
+              When you connect advertising accounts (Google Ads), we access
               campaign performance data, conversion data, and ad spend information through their
               respective APIs. OAuth tokens for these platforms are encrypted using AES-256-GCM
               encryption at rest.
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
             <h3 className="fv-heading text-base mb-2 mt-6">Conversion Event Data</h3>
             <p>
               We process conversion events (such as purchases) to upload to your connected ad
-              platforms. This data includes order values, click identifiers (gclid, fbclid, ttclid),
+              platforms. This data includes order values, click identifiers (such as gclid),
               and hashed customer identifiers. All PII within conversion events is hashed with
               SHA-256 prior to processing and transmission.
             </p>
@@ -111,6 +111,49 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section>
+            <h2 className="fv-heading text-lg mb-4">4.5 Google API Services Disclosure</h2>
+            <p className="mb-4">
+              Amplyon&apos;s use and transfer of information received from Google APIs will adhere
+              to the{" "}
+              <a
+                href="https://developers.google.com/terms/api-services-user-data-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#f7f8f8] underline"
+              >
+                Google API Services User Data Policy
+              </a>
+              , including the Limited Use requirements.
+            </p>
+            <p className="mb-2">Specifically:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                We only use Google user data to provide and improve our conversion tracking and
+                analytics services as visible in the application&apos;s user interface.
+              </li>
+              <li>
+                We do not transfer Google user data to third parties except as necessary to provide
+                and improve user-facing features, with user consent, for security purposes, or to
+                comply with applicable law.
+              </li>
+              <li>
+                We do not use Google user data for serving advertisements, including retargeting,
+                personalized, or interest-based advertising.
+              </li>
+              <li>We do not sell Google user data to any third party.</li>
+              <li>
+                We do not use Google user data to develop or train generalized AI or machine
+                learning models.
+              </li>
+              <li>
+                Human access to Google user data is limited to cases where the user provides
+                affirmative consent, it is necessary for security purposes, or it is required to
+                comply with applicable law.
+              </li>
+            </ul>
+          </section>
+
+          <section>
             <h2 className="fv-heading text-lg mb-4">5. Third-Party Services</h2>
             <p className="mb-4">We use the following third-party services to operate our platform:</p>
             <ul className="list-disc pl-5 space-y-2">
@@ -126,14 +169,6 @@ export default function PrivacyPolicyPage() {
               <li>
                 <span className="text-[#f7f8f8]">Google Ads API</span> -- Conversion tracking
                 and campaign performance data for users who connect their Google Ads accounts.
-              </li>
-              <li>
-                <span className="text-[#f7f8f8]">Meta Conversions API</span> -- Server-side
-                conversion tracking for users who connect their Meta Ads accounts.
-              </li>
-              <li>
-                <span className="text-[#f7f8f8]">TikTok Events API</span> -- Server-side
-                conversion tracking for users who connect their TikTok Ads accounts.
               </li>
               <li>
                 <span className="text-[#f7f8f8]">Vercel</span> -- Application hosting and
@@ -169,8 +204,8 @@ export default function PrivacyPolicyPage() {
             <p>
               We use first-party cookies only. Session cookies maintain your authenticated state.
               Our tracking script sets a first-party cookie to capture click identifiers (such
-              as gclid, fbclid, and ttclid) for the purpose of conversion attribution. We do not
-              use third-party cookies or tracking technologies.
+              as gclid) for the purpose of conversion attribution. We do not use third-party
+              cookies or tracking technologies.
             </p>
           </section>
 

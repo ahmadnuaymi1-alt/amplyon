@@ -7,20 +7,22 @@ const steps = [
   {
     icon: Store,
     title: "Connect Your Store",
-    description: "Link your e-commerce store in under 60 seconds with a guided setup flow.",
+    description:
+      "Link your e-commerce store in under 60 seconds with our guided setup flow.",
     color: "#10b981",
   },
   {
     icon: Link2,
-    title: "Link Ad Accounts",
-    description: "Connect Google Ads, Meta, and TikTok with secure one-click OAuth.",
+    title: "Link Google Ads",
+    description:
+      "Connect your Google Ads account with secure OAuth. One click, fully authorized.",
     color: "#0099ff",
   },
   {
     icon: ArrowUpRight,
     title: "Recover Conversions",
     description:
-      "Server-side tracking bypasses every blocker and sends conversion data directly to your ad platforms.",
+      "Server-side tracking captures every purchase and uploads Enhanced Conversions directly to Google Ads — bypassing every blocker.",
     color: "#5E6AD2",
   },
 ] as const;
@@ -32,7 +34,7 @@ const fadeUp = {
 
 export function SolutionSection() {
   return (
-    <section className="relative px-6 py-24">
+    <section className="relative px-6 py-32">
       {/* Subtle gradient accent */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#0099ff]/20 to-transparent" />
 
@@ -66,17 +68,23 @@ export function SolutionSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.12 }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
               className="flex flex-col items-start gap-4"
             >
               <div className="flex items-center gap-4">
                 <span
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-                  style={{ backgroundColor: `${step.color}15`, color: step.color }}
+                  style={{
+                    backgroundColor: `${step.color}15`,
+                    color: step.color,
+                  }}
                 >
                   {i + 1}
                 </span>
-                <step.icon className="h-5 w-5" style={{ color: step.color }} />
+                <step.icon
+                  className="h-5 w-5"
+                  style={{ color: step.color }}
+                />
               </div>
               <h3 className="fv-heading text-lg">{step.title}</h3>
               <p className="text-[#9ca0ab] text-sm leading-relaxed">

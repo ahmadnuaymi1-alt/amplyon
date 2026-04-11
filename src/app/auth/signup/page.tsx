@@ -74,7 +74,7 @@ export default function SignupPage() {
               Create your account
             </h1>
             <p className="mt-2 text-sm text-[#8a8f98]">
-              Get started with Drop Scale
+              Get started with Amplyon
             </p>
           </div>
 

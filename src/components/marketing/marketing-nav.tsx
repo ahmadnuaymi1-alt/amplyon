@@ -24,7 +24,7 @@ export function MarketingNav() {
       }`}
     >
       <div className="mx-auto max-w-6xl flex items-center justify-center px-6 py-5">
-        <span className="text-[#f7f8f8] font-semibold text-lg tracking-tight">
+        <span className="text-[#f7f8f8] font-bold text-2xl sm:text-3xl tracking-tight">
           Amplyon
         </span>
       </div>

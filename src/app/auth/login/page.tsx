@@ -53,7 +53,7 @@ export default function LoginPage() {
               Welcome back
             </h1>
             <p className="mt-2 text-sm text-[#8a8f98]">
-              Sign in to your Drop Scale account
+              Sign in to your Amplyon account
             </p>
           </div>
 

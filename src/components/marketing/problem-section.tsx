@@ -8,21 +8,21 @@ const problems = [
     icon: ShieldOff,
     title: "Ad Blockers",
     description:
-      "30%+ of users block tracking pixels, making your ad spend invisible and your optimization data unreliable.",
+      "Over 30% of your customers use ad blockers that completely prevent conversion pixels from firing. Your ad platforms never see these purchases.",
     color: "#f43f5e",
   },
   {
     icon: Smartphone,
     title: "iOS Privacy (ATT)",
     description:
-      "Apple's App Tracking Transparency opts users out of pixel tracking, creating massive blind spots in your data.",
+      "Apple's App Tracking Transparency prompts users to opt out of tracking. 85%+ choose to block, making your pixel data unreliable.",
     color: "#f59e0b",
   },
   {
     icon: Timer,
     title: "Browser Restrictions (ITP)",
     description:
-      "Safari and Firefox delete cookies within 7 days, breaking attribution windows and inflating your cost per acquisition.",
+      "Safari and Firefox aggressively delete tracking cookies within 7 days. Long sales cycles become invisible to your ad campaigns.",
     color: "#8b5cf6",
   },
 ] as const;
@@ -34,7 +34,7 @@ const fadeUp = {
 
 export function ProblemSection() {
   return (
-    <section id="problem" className="relative px-6 py-24">
+    <section id="problem" className="relative px-6 py-32">
       {/* Subtle gradient accent */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#5E6AD2]/30 to-transparent" />
 
@@ -57,8 +57,8 @@ export function ProblemSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-[#707078] text-sm text-center mb-16 max-w-lg mx-auto"
         >
-          Privacy changes are making client-side tracking increasingly unreliable.
-          Your ad platforms are flying blind.
+          Privacy changes are making client-side tracking increasingly
+          unreliable. Your ad platforms are flying blind.
         </motion.p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -80,7 +80,10 @@ export function ProblemSection() {
             >
               <div
                 className="flex h-10 w-10 items-center justify-center rounded-lg"
-                style={{ backgroundColor: `${item.color}15`, color: item.color }}
+                style={{
+                  backgroundColor: `${item.color}15`,
+                  color: item.color,
+                }}
               >
                 <item.icon className="h-5 w-5" />
               </div>

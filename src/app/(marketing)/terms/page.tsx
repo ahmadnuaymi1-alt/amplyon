@@ -42,10 +42,9 @@ export default function TermsOfServicePage() {
               Amplyon is a software-as-a-service (SaaS) platform that provides server-side
               conversion tracking, analytics, product management, and business intelligence tools
               for e-commerce merchants. The Service integrates with third-party platforms including
-              e-commerce platforms, Google Ads, Meta Ads, and TikTok Ads through their official
-              APIs on your behalf. The Service processes and transmits conversion data, campaign
-              performance metrics, and related analytics data as authorized by you through platform
-              connections.
+              e-commerce platforms and Google Ads through their official APIs on your behalf. The
+              Service processes and transmits conversion data, campaign performance metrics, and
+              related analytics data as authorized by you through platform connections.
             </p>
           </section>
 
@@ -131,11 +130,11 @@ export default function TermsOfServicePage() {
             <h2 className="fv-heading text-lg mb-4">8. Third-Party Integrations</h2>
             <p>
               The Service integrates with third-party platforms (e-commerce platforms, Google Ads,
-              Meta, TikTok, and others). Your use of these integrations is subject to the
-              respective terms of service and privacy policies of those platforms. We are not
-              responsible for the availability, accuracy, or reliability of third-party services.
-              Changes to third-party APIs or policies may affect the functionality of the Service,
-              and we are not liable for any resulting disruption.
+              and others). Your use of these integrations is subject to the respective terms of
+              service and privacy policies of those platforms. We are not responsible for the
+              availability, accuracy, or reliability of third-party services. Changes to
+              third-party APIs or policies may affect the functionality of the Service, and we
+              are not liable for any resulting disruption.
             </p>
           </section>
 

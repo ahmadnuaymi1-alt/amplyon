@@ -12,8 +12,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Drop Scale",
-  description: "The all-in-one intelligence hub for dropshippers",
+  title: "Amplyon — Server-Side Conversion Tracking for E-Commerce",
+  description: "Amplyon helps e-commerce merchants recover lost conversions with server-side tracking that bypasses ad blockers, iOS privacy restrictions, and browser cookie limitations. Upload Enhanced Conversions directly to Google Ads.",
 };
 
 

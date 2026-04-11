@@ -2,9 +2,11 @@
 
 import { MarketingNav } from "@/components/marketing/marketing-nav";
 import { Hero } from "@/components/marketing/hero";
+import { StatsBar } from "@/components/marketing/stats-bar";
+import { ToolsSection } from "@/components/marketing/tools-section";
 import { ProblemSection } from "@/components/marketing/problem-section";
 import { SolutionSection } from "@/components/marketing/solution-section";
-import { ToolsSection } from "@/components/marketing/tools-section";
+import { FooterCTA } from "@/components/marketing/footer-cta";
 import { MarketingFooter } from "@/components/marketing/marketing-footer";
 
 export default function LandingPage() {
@@ -12,9 +14,11 @@ export default function LandingPage() {
     <>
       <MarketingNav />
       <Hero />
+      <StatsBar />
+      <ToolsSection />
       <ProblemSection />
       <SolutionSection />
-      <ToolsSection />
+      <FooterCTA />
       <MarketingFooter />
     </>
   );
