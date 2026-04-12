@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 
 /* ------------------------------------------------------------------ */
@@ -43,14 +43,16 @@ function generateBeams(
   count: number,
   colors: string[],
   direction: "ltr" | "rtl" | "both",
+  seed: number = 0,
 ): Beam[] {
   return Array.from({ length: count }, (_, i) => {
-    const r1 = seededRandom(i * 7 + 1);
-    const r2 = seededRandom(i * 7 + 2);
-    const r3 = seededRandom(i * 7 + 3);
-    const r4 = seededRandom(i * 7 + 4);
-    const r5 = seededRandom(i * 7 + 5);
-    const r6 = seededRandom(i * 7 + 6);
+    const idx = i + seed;
+    const r1 = seededRandom(idx * 7 + 1);
+    const r2 = seededRandom(idx * 7 + 2);
+    const r3 = seededRandom(idx * 7 + 3);
+    const r4 = seededRandom(idx * 7 + 4);
+    const r5 = seededRandom(idx * 7 + 5);
+    const r6 = seededRandom(idx * 7 + 6);
 
     const y1 = r1 * 100;
     const y2 = r2 * 100;
@@ -67,13 +69,13 @@ function generateBeams(
       : `M 0 ${y1} C ${cx1} ${cy1} ${cx2} ${cy2} 100 ${y2}`;
 
     return {
-      id: i,
+      id: idx,
       path,
       color: colors[i % colors.length],
-      duration: 2 + r3 * 2,
-      delay: r4 * 1.5,
+      duration: 3 + r3 * 3,
+      delay: r4 * 2,
       strokeWidth: 0.8 + r5 * 0.4,
-      gradientId: `section-beam-${i}`,
+      gradientId: `section-beam-${seed}-${i}`,
     };
   });
 }
@@ -88,8 +90,10 @@ export function SectionBeams({
   direction = "ltr",
   className,
 }: SectionBeamsProps) {
+  const [hasBeenVisible, setHasBeenVisible] = useState(false);
+
   const beams = useMemo(
-    () => generateBeams(count, colors, direction),
+    () => generateBeams(count, colors, direction, colors.length * 100),
     [count, colors, direction],
   );
 
@@ -97,8 +101,9 @@ export function SectionBeams({
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8 }}
+      onViewportEnter={() => setHasBeenVisible(true)}
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className ?? ""}`}
       aria-hidden="true"
     >
@@ -127,26 +132,28 @@ export function SectionBeams({
             );
           })}
         </defs>
-        {beams.map((beam) => (
-          <motion.path
-            key={beam.id}
-            d={beam.path}
-            stroke={`url(#${beam.gradientId})`}
-            strokeWidth={beam.strokeWidth}
-            fill="none"
-            initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{
-              pathLength: 1,
-              opacity: [0, 0.3, 0.3, 0],
-            }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{
-              duration: beam.duration,
-              delay: beam.delay,
-              ease: "linear",
-            }}
-          />
-        ))}
+        {hasBeenVisible &&
+          beams.map((beam) => (
+            <motion.path
+              key={beam.id}
+              d={beam.path}
+              stroke={`url(#${beam.gradientId})`}
+              strokeWidth={beam.strokeWidth}
+              fill="none"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{
+                pathLength: [0, 1],
+                opacity: [0, 0.35, 0.35, 0],
+              }}
+              transition={{
+                duration: beam.duration,
+                delay: beam.delay,
+                ease: "linear",
+                repeat: Infinity,
+                repeatDelay: 1 + beam.delay,
+              }}
+            />
+          ))}
       </svg>
     </motion.div>
   );

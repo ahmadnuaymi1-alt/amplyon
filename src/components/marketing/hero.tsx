@@ -9,7 +9,6 @@ import {
   useInView,
 } from "framer-motion";
 import { WaitlistForm } from "./waitlist-form";
-import { HeroFlow } from "./hero-flow";
 
 /* ------------------------------------------------------------------ */
 /*  Animated stat counter                                              */
@@ -89,8 +88,6 @@ const words = ["Recover", "Every", "Lost", "Conversion"];
 export function Hero() {
   return (
     <section className="relative flex flex-col items-center justify-center min-h-[90vh] px-6 pt-40 pb-20 text-center overflow-hidden">
-      {/* Data-flow illustration — behind text, above orbs */}
-      <HeroFlow />
 
       <div className="relative z-10 max-w-3xl">
         {/* Headline — word-by-word reveal */}
