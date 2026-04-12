@@ -27,6 +27,12 @@ const problems = [
   },
 ] as const;
 
+const slideVariants = [
+  { hidden: { opacity: 0, x: -60 }, visible: { opacity: 1, x: 0 } },
+  { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0 } },
+  { hidden: { opacity: 0, x: 60 }, visible: { opacity: 1, x: 0 } },
+];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 30, filter: "blur(8px)" },
   visible: { opacity: 1, y: 0, filter: "blur(0px)" },
@@ -65,7 +71,7 @@ export function ProblemSection() {
           {problems.map((item, i) => (
             <motion.div
               key={item.title}
-              variants={fadeUp}
+              variants={slideVariants[i]}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-60px" }}

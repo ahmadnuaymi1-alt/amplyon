@@ -62,35 +62,40 @@ export function SolutionSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {steps.map((step, i) => (
-            <motion.div
-              key={step.title}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="flex flex-col items-start gap-4"
-            >
-              <div className="flex items-center gap-4">
-                <span
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-                  style={{
-                    backgroundColor: `${step.color}15`,
-                    color: step.color,
-                  }}
-                >
-                  {i + 1}
-                </span>
-                <step.icon
-                  className="h-5 w-5"
-                  style={{ color: step.color }}
-                />
-              </div>
-              <h3 className="fv-heading text-lg">{step.title}</h3>
-              <p className="text-[#9ca0ab] text-sm leading-relaxed">
-                {step.description}
-              </p>
-            </motion.div>
+            <div key={step.title} className="relative flex flex-col items-start">
+              {/* Connecting line between steps */}
+              {i < steps.length - 1 && (
+                <div className="hidden md:block absolute top-[18px] left-full w-full h-[1px] bg-gradient-to-r from-transparent via-white/[0.1] to-transparent z-0" />
+              )}
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.7, delay: i * 0.25 }}
+                className="flex flex-col items-start gap-4"
+              >
+                <div className="flex items-center gap-4">
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
+                    style={{
+                      backgroundColor: `${step.color}15`,
+                      color: step.color,
+                    }}
+                  >
+                    {i + 1}
+                  </span>
+                  <step.icon
+                    className="h-5 w-5"
+                    style={{ color: step.color }}
+                  />
+                </div>
+                <h3 className="fv-heading text-lg">{step.title}</h3>
+                <p className="text-[#9ca0ab] text-sm leading-relaxed">
+                  {step.description}
+                </p>
+              </motion.div>
+            </div>
           ))}
         </div>
       </div>

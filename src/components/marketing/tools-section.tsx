@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Activity, DollarSign, TrendingUp, Upload } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -57,6 +58,74 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, filter: "blur(0px)" },
 };
 
+function ToolCard({ tool, index }: { tool: Tool; index: number }) {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setMousePosition({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  return (
+    <motion.div
+      key={tool.name}
+      variants={cardVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className="group relative rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.01] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+      style={{
+        background: "rgba(255,255,255,0.06)",
+        backdropFilter: "blur(24px)",
+        borderTop: `2px solid ${tool.color}40`,
+        borderLeft: `1px solid rgba(255,255,255,0.06)`,
+        borderRight: `1px solid rgba(255,255,255,0.06)`,
+        borderBottom: `1px solid rgba(255,255,255,0.06)`,
+        boxShadow: `rgba(255,255,255,0.05) 0px 1px 0px 0px inset, ${tool.color}06 0px 4px 40px -8px`,
+      }}
+      onMouseMove={handleMouseMove}
+    >
+      {/* Cursor-tracking glow */}
+      <div
+        className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+        style={{
+          background: `radial-gradient(300px circle at ${mousePosition.x}px ${mousePosition.y}px, ${tool.color}12, transparent 40%)`,
+        }}
+      />
+
+      <div className="relative flex items-center justify-between">
+        <div
+          className="flex h-10 w-10 items-center justify-center rounded-lg"
+          style={{
+            backgroundColor: `${tool.color}15`,
+            color: tool.color,
+          }}
+        >
+          <tool.icon className="h-5 w-5" />
+        </div>
+        <span
+          className="fv-badge text-[10px]"
+          style={{
+            background: `${tool.color}15`,
+            color: tool.color,
+            boxShadow: `inset 0 0 0 1px ${tool.color}40`,
+          }}
+        >
+          {tool.badge}
+        </span>
+      </div>
+      <h3 className="relative fv-heading text-base">{tool.name}</h3>
+      <p className="relative text-[#9ca0ab] text-sm leading-relaxed">
+        {tool.description}
+      </p>
+    </motion.div>
+  );
+}
+
 export function ToolsSection() {
   return (
     <section className="relative px-6 py-32">
@@ -87,66 +156,7 @@ export function ToolsSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {tools.map((tool, i) => (
-            <motion.div
-              key={tool.name}
-              variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="group relative rounded-xl p-6 flex flex-col gap-4 transition-all duration-300"
-              style={{
-                background: "rgba(255,255,255,0.06)",
-                backdropFilter: "blur(24px)",
-                borderTop: `2px solid ${tool.color}40`,
-                borderLeft: `1px solid rgba(255,255,255,0.06)`,
-                borderRight: `1px solid rgba(255,255,255,0.06)`,
-                borderBottom: `1px solid rgba(255,255,255,0.06)`,
-                boxShadow: `rgba(255,255,255,0.05) 0px 1px 0px 0px inset, ${tool.color}06 0px 4px 40px -8px`,
-              }}
-            >
-              {/* Hover glow */}
-              <div
-                className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                style={{
-                  background: `radial-gradient(400px circle at 50% 0%, ${tool.color}0a, transparent 70%)`,
-                }}
-              />
-
-              {/* Hover lift */}
-              <style>{`
-                .group:hover {
-                  transform: translateY(-3px);
-                  box-shadow: rgba(255,255,255,0.07) 0px 1px 0px 0px inset, ${tool.color}15 0px 8px 40px -8px !important;
-                }
-              `}</style>
-
-              <div className="relative flex items-center justify-between">
-                <div
-                  className="flex h-10 w-10 items-center justify-center rounded-lg"
-                  style={{
-                    backgroundColor: `${tool.color}15`,
-                    color: tool.color,
-                  }}
-                >
-                  <tool.icon className="h-5 w-5" />
-                </div>
-                <span
-                  className="fv-badge text-[10px]"
-                  style={{
-                    background: `${tool.color}15`,
-                    color: tool.color,
-                    boxShadow: `inset 0 0 0 1px ${tool.color}40`,
-                  }}
-                >
-                  {tool.badge}
-                </span>
-              </div>
-              <h3 className="relative fv-heading text-base">{tool.name}</h3>
-              <p className="relative text-[#9ca0ab] text-sm leading-relaxed">
-                {tool.description}
-              </p>
-            </motion.div>
+            <ToolCard key={tool.name} tool={tool} index={i} />
           ))}
         </div>
       </div>
