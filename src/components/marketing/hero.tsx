@@ -7,7 +7,6 @@ import {
   useTransform,
   animate,
   useInView,
-  useScroll,
 } from "framer-motion";
 import { WaitlistForm } from "./waitlist-form";
 import { HeroFlow } from "./hero-flow";
@@ -88,11 +87,6 @@ const words = ["Recover", "Every", "Lost", "Conversion"];
 /* ------------------------------------------------------------------ */
 
 export function Hero() {
-  const { scrollYProgress } = useScroll();
-  const orbY1 = useTransform(scrollYProgress, [0, 1], [0, -150]);
-  const orbY2 = useTransform(scrollYProgress, [0, 1], [0, -250]);
-  const orbY3 = useTransform(scrollYProgress, [0, 1], [0, -100]);
-
   return (
     <section className="relative flex flex-col items-center justify-center min-h-[90vh] px-6 pt-40 pb-20 text-center overflow-hidden">
       {/* Ambient radial glow — background light source */}
@@ -104,19 +98,6 @@ export function Hero() {
         }}
       />
 
-      {/* Gradient orbs with scroll-linked parallax */}
-      <motion.div
-        className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full bg-[#5E6AD2]/[0.12] blur-[140px] animate-pulse"
-        style={{ y: orbY1 }}
-      />
-      <motion.div
-        className="pointer-events-none absolute top-2/3 left-1/4 w-[400px] h-[400px] rounded-full bg-[#0099ff]/[0.10] blur-[120px] animate-[pulse_4s_ease-in-out_infinite_1s]"
-        style={{ y: orbY2 }}
-      />
-      <motion.div
-        className="pointer-events-none absolute top-1/2 right-1/4 w-[350px] h-[350px] rounded-full bg-[#8b5cf6]/[0.08] blur-[100px] animate-[pulse_5s_ease-in-out_infinite_2s]"
-        style={{ y: orbY3 }}
-      />
 
       {/* Data-flow illustration — behind text, above orbs */}
       <HeroFlow />
