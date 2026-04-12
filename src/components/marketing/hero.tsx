@@ -10,6 +10,7 @@ import {
   useScroll,
 } from "framer-motion";
 import { WaitlistForm } from "./waitlist-form";
+import { HeroFlow } from "./hero-flow";
 
 /* ------------------------------------------------------------------ */
 /*  Animated stat counter                                              */
@@ -116,6 +117,9 @@ export function Hero() {
         className="pointer-events-none absolute top-1/2 right-1/4 w-[350px] h-[350px] rounded-full bg-[#8b5cf6]/[0.08] blur-[100px] animate-[pulse_5s_ease-in-out_infinite_2s]"
         style={{ y: orbY3 }}
       />
+
+      {/* Data-flow illustration — behind text, above orbs */}
+      <HeroFlow />
 
       <div className="relative z-10 max-w-3xl">
         {/* Headline — word-by-word reveal */}

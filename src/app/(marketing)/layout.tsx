@@ -6,6 +6,7 @@ import { cancelFrame, frame } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { CursorSpotlight } from "@/components/marketing/cursor-spotlight";
 import { ScrollProgress } from "@/components/marketing/scroll-progress";
+import { DataBeams } from "@/components/marketing/data-beams";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<LenisRef>(null);
@@ -23,6 +24,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <div className="min-h-screen bg-[#0A0A0F]">
         <ScrollProgress />
         <CursorSpotlight />
+        <DataBeams />
         {children}
       </div>
     </ReactLenis>
