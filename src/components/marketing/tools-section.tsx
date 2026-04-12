@@ -79,12 +79,12 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="group relative rounded-xl p-6 flex flex-col gap-4 transition-all duration-300 hover:scale-[1.01] hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
       style={{
-        background: "rgba(255,255,255,0.06)",
+        background: "var(--marketing-surface, rgba(255,255,255,0.06))",
         backdropFilter: "blur(24px)",
         borderTop: `2px solid ${tool.color}40`,
-        borderLeft: `1px solid rgba(255,255,255,0.06)`,
-        borderRight: `1px solid rgba(255,255,255,0.06)`,
-        borderBottom: `1px solid rgba(255,255,255,0.06)`,
+        borderLeft: "1px solid var(--marketing-border, rgba(255,255,255,0.06))",
+        borderRight: "1px solid var(--marketing-border, rgba(255,255,255,0.06))",
+        borderBottom: "1px solid var(--marketing-border, rgba(255,255,255,0.06))",
         boxShadow: `rgba(255,255,255,0.05) 0px 1px 0px 0px inset, ${tool.color}06 0px 4px 40px -8px`,
       }}
       onMouseMove={handleMouseMove}
@@ -119,7 +119,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
         </span>
       </div>
       <h3 className="relative fv-heading text-base">{tool.name}</h3>
-      <p className="relative text-[#9ca0ab] text-sm leading-relaxed">
+      <p className="relative text-sm leading-relaxed" style={{ color: "var(--marketing-text-muted, #9ca0ab)" }}>
         {tool.description}
       </p>
     </motion.div>
@@ -149,7 +149,8 @@ export function ToolsSection() {
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-[#707078] text-sm text-center mb-16 max-w-lg mx-auto"
+          className="text-sm text-center mb-16 max-w-lg mx-auto"
+          style={{ color: "var(--marketing-text-muted, #707078)" }}
         >
           A complete suite of tools built for modern e-commerce operations.
         </motion.p>

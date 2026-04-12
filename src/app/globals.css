@@ -475,6 +475,40 @@
 }
 
 /* ═══════════════════════════════════════════════════
+   MARKETING COLOR THEMES
+   ═══════════════════════════════════════════════════ */
+
+[data-theme="navy"] {
+  --marketing-bg: #0B1120;
+  --marketing-surface: #111D2E;
+  --marketing-surface-hover: #162438;
+  --marketing-border: rgba(100, 160, 255, 0.08);
+  --marketing-text: #E0E8F0;
+  --marketing-text-muted: #7A8BA0;
+  --marketing-accent: #3B82F6;
+}
+
+[data-theme="purple"] {
+  --marketing-bg: #0F0A1A;
+  --marketing-surface: #1A1030;
+  --marketing-surface-hover: #231540;
+  --marketing-border: rgba(139, 92, 246, 0.08);
+  --marketing-text: #E8E0F0;
+  --marketing-text-muted: #8A7AA0;
+  --marketing-accent: #8B5CF6;
+}
+
+[data-theme="teal"] {
+  --marketing-bg: #0A1A1A;
+  --marketing-surface: #0D2820;
+  --marketing-surface-hover: #103428;
+  --marketing-border: rgba(16, 185, 129, 0.08);
+  --marketing-text: #E0F0E8;
+  --marketing-text-muted: #7AA08A;
+  --marketing-accent: #10B981;
+}
+
+/* ═══════════════════════════════════════════════════
    REDUCED MOTION
    ═══════════════════════════════════════════════════ */
 

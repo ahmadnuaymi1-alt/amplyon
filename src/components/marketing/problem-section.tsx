@@ -61,7 +61,8 @@ export function ProblemSection() {
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-[#707078] text-sm text-center mb-16 max-w-lg mx-auto"
+          className="text-sm text-center mb-16 max-w-lg mx-auto"
+          style={{ color: "var(--marketing-text-muted, #707078)" }}
         >
           Privacy changes are making client-side tracking increasingly
           unreliable. Your ad platforms are flying blind.
@@ -78,7 +79,7 @@ export function ProblemSection() {
               transition={{ duration: 0.6, delay: i * 0.12 }}
               className="relative rounded-xl p-8 flex flex-col items-start gap-4"
               style={{
-                background: "rgba(255,255,255,0.05)",
+                background: "var(--marketing-surface, rgba(255,255,255,0.05))",
                 backdropFilter: "blur(24px)",
                 border: `1px solid ${item.color}20`,
                 boxShadow: `rgba(255,255,255,0.05) 0px 1px 0px 0px inset, ${item.color}08 0px 4px 40px -8px`,

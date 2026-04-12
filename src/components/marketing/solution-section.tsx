@@ -55,7 +55,8 @@ export function SolutionSection() {
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-[#707078] text-sm text-center mb-16 max-w-lg mx-auto"
+          className="text-sm text-center mb-16 max-w-lg mx-auto"
+          style={{ color: "var(--marketing-text-muted, #707078)" }}
         >
           Three steps to accurate, reliable conversion data.
         </motion.p>
@@ -91,7 +92,7 @@ export function SolutionSection() {
                   />
                 </div>
                 <h3 className="fv-heading text-lg">{step.title}</h3>
-                <p className="text-[#9ca0ab] text-sm leading-relaxed">
+                <p className="text-sm leading-relaxed" style={{ color: "var(--marketing-text-muted, #9ca0ab)" }}>
                   {step.description}
                 </p>
               </motion.div>

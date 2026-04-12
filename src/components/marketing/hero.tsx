@@ -58,12 +58,12 @@ function StatCounter({ target, suffix, label }: StatCounterProps) {
   return (
     <div ref={ref} className="flex flex-col items-center gap-2 px-6 py-4">
       <div className="flex items-baseline gap-0.5">
-        <motion.span className="text-4xl font-bold text-[#E8E8ED]">
+        <motion.span className="text-4xl font-bold" style={{ color: "var(--marketing-text, #E8E8ED)" }}>
           {isInView ? <FormattedNumber value={rounded} /> : "0"}
         </motion.span>
-        <span className="text-4xl font-bold text-[#E8E8ED]">{suffix}</span>
+        <span className="text-4xl font-bold" style={{ color: "var(--marketing-text, #E8E8ED)" }}>{suffix}</span>
       </div>
-      <p className="text-[#9898A6] text-sm text-center max-w-[200px] leading-relaxed">
+      <p className="text-sm text-center max-w-[200px] leading-relaxed" style={{ color: "var(--marketing-text-muted, #9898A6)" }}>
         {label}
       </p>
     </div>
@@ -89,16 +89,6 @@ const words = ["Recover", "Every", "Lost", "Conversion"];
 export function Hero() {
   return (
     <section className="relative flex flex-col items-center justify-center min-h-[90vh] px-6 pt-40 pb-20 text-center overflow-hidden">
-      {/* Ambient radial glow — background light source */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 800px 400px at 50% 30%, rgba(0,153,255,0.08), transparent)",
-        }}
-      />
-
-
       {/* Data-flow illustration — behind text, above orbs */}
       <HeroFlow />
 
@@ -131,7 +121,8 @@ export function Hero() {
           initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 0.6, delay: 0.5, ease: [0.4, 0, 0.2, 1] }}
-          className="text-[#9898A6] text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
+          style={{ color: "var(--marketing-text-muted, #9898A6)" }}
         >
           Server-side tracking that captures the conversions ad blockers, iOS
           privacy, and browser restrictions prevent from reaching Google Ads.
