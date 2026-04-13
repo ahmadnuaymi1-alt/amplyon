@@ -64,9 +64,10 @@ export default function PrivacyPolicyPage() {
             <h3 className="fv-heading text-base mb-2 mt-6">Google Ads API Data</h3>
             <p>
               Amplyon uses the Google Ads API to access and manage conversion tracking data on
-              your behalf. We access campaign performance metrics, conversion data, and customer
-              match data strictly for the purpose of providing our conversion tracking and analytics
-              services. We do not use Google Ads API data for any purpose other than providing and
+              your behalf. We access campaign performance metrics, conversion data, and hashed user-provided
+              data (email, phone, name, address) used for matching conversions to Google users via
+              Enhanced Conversions, strictly for the purpose of providing our conversion tracking
+              and analytics services. We do not use Google Ads API data for any purpose other than providing and
               improving our services to you. Our use of Google Ads API data adheres to the{" "}
               <span className="text-[#f7f8f8]">Google API Services User Data Policy</span>,
               including the Limited Use requirements.
@@ -92,7 +93,9 @@ export default function PrivacyPolicyPage() {
             <p>
               We take the handling of personally identifiable information extremely seriously.
               All customer PII (email addresses, phone numbers, names, and physical addresses)
-              is normalized (lowercased, trimmed) and hashed using SHA-256 immediately upon receipt.
+              is normalized before hashing -- emails, names, and addresses are lowercased and
+              trimmed; phone numbers are normalized to E.164 international format. All values are
+              then hashed using SHA-256 immediately upon receipt.
               We never store raw PII in our database. Hashed PII is used solely for the purpose
               of conversion matching with advertising platforms.
             </p>
@@ -173,6 +176,15 @@ export default function PrivacyPolicyPage() {
               <li>
                 <span className="text-[#f7f8f8]">Vercel</span> -- Application hosting and
                 deployment.
+              </li>
+              <li>
+                <span className="text-[#f7f8f8]">Upstash Redis</span> -- caching and queue
+                infrastructure. Stores temporary click identifiers (such as gclid) and event
+                deduplication keys. No PII.
+              </li>
+              <li>
+                <span className="text-[#f7f8f8]">Cloudflare</span> -- DNS, email routing, and
+                edge network. No application data.
               </li>
             </ul>
           </section>

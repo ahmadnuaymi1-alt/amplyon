@@ -28,8 +28,9 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="fv-heading text-lg mb-4">1. Agreement to Terms</h2>
             <p>
-              By accessing or using Amplyon (&quot;the Service&quot;), operated by Amplyon
-              (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), you agree to be bound by these
+              By accessing or using Amplyon (&quot;the Service&quot;), operated by WA Stores LLC
+              doing business as Amplyon (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), you
+              agree to be bound by these
               Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, you may not
               access or use the Service. These Terms apply to all visitors, users, and others who
               access or use the Service.
@@ -109,7 +110,7 @@ export default function TermsOfServicePage() {
             <h2 className="fv-heading text-lg mb-4">6. Intellectual Property</h2>
             <p>
               The Service and its original content, features, and functionality are and will
-              remain the exclusive property of Amplyon and its licensors. The Service is
+              remain the exclusive property of WA Stores LLC and its licensors. The Service is
               protected by copyright, trademark, and other laws. You may not copy, modify,
               distribute, sell, or lease any part of the Service, nor may you reverse engineer
               or attempt to extract the source code of the software.
@@ -151,7 +152,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="fv-heading text-lg mb-4">10. Limitation of Liability</h2>
             <p>
-              To the maximum extent permitted by applicable law, in no event shall Amplyon,
+              To the maximum extent permitted by applicable law, in no event shall WA Stores LLC,
               its directors, employees, partners, agents, suppliers, or affiliates be liable for
               any indirect, incidental, special, consequential, or punitive damages, including
               without limitation, loss of profits, data, use, goodwill, or other intangible
@@ -179,7 +180,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="fv-heading text-lg mb-4">12. Indemnification</h2>
             <p>
-              You agree to defend, indemnify, and hold harmless Amplyon and its licensors,
+              You agree to defend, indemnify, and hold harmless WA Stores LLC and its licensors,
               service providers, employees, agents, officers, and directors from and against any
               claims, damages, obligations, losses, liabilities, costs, or debt arising from
               your use of the Service, your violation of these Terms, or your violation of any

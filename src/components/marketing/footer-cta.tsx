@@ -10,7 +10,7 @@ const fadeUp = {
 
 export function FooterCTA() {
   return (
-    <section className="relative px-6 py-32">
+    <section id="waitlist" className="relative px-6 py-32">
       {/* Subtle gradient accent */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[1px] bg-gradient-to-r from-transparent via-[#0099ff]/20 to-transparent" />
 
